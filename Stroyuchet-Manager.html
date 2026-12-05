@@ -1,0 +1,299 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Стройучёт · Кабинет менеджера</title>
+<style>
+:root{color-scheme:light;--base:#132a29;--green:#006654;--muted:#4e6764;--line:#d6e3df;--paper:#eef3f1;--card:#fff;--lime:#d9ee7f;--red:#a12e21}*{box-sizing:border-box}body{margin:0;font:16px/1.48 system-ui,sans-serif;background:var(--paper);color:var(--base)}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--base);font-weight:650;padding:9px 13px;min-height:42px;cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:white}button.danger{color:var(--red)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #148c76;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.shell{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr)}aside{color:white;background:#163331;padding:24px 17px;display:flex;flex-direction:column;gap:17px}.brand{display:flex;align-items:center;gap:10px;font-weight:780;font-size:1.26rem}.brand span{background:var(--lime);color:var(--base);border-radius:9px;padding:5px 10px}.brand small{display:block;color:#b9d0c8;font-size:.81rem;font-weight:500}.sidefoot{margin-top:auto;color:#b9d0c8;font-size:.8rem}aside button{background:transparent;color:#e3efeb;border-color:#446663;text-align:left}aside select{background:#234643;color:white;border-color:#52726f;width:100%;margin-top:5px}main{padding:30px clamp(15px,3vw,48px) 55px;width:100%;max-width:1450px;margin:0 auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.05em}h2{font-size:1.25rem}h3{font-size:1.03rem}.eyebrow{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--green);margin-bottom:5px}.muted{color:var(--muted)}.top,.head,.tools{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.tools{justify-content:flex-start}.top{margin-bottom:13px}.top .muted{margin-top:5px}.pill,.label{display:inline-block;font-size:.82rem;font-weight:700;color:#19483d;background:#e4efe9;padding:4px 8px;border-radius:20px;white-space:nowrap}.pill.yellow{background:#f9edc3;color:#654907}.pill.bad{background:#ffe5df;color:#8f2d20}.pill.done{background:#d9f0e2}.notice{background:#e5efdf;border:1px solid #bcd4bd;padding:9px 12px;border-radius:8px;margin:10px 0}.notice:empty{display:none}.notice.bad{background:#ffece7;border-color:#edc1b6;color:#872c20}nav{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #c6d9d3;padding-bottom:8px;margin:17px 0}nav button{background:transparent;border-color:transparent;padding:7px 10px}nav button[aria-current=page]{background:#dbeae4;border-color:#bed6cc;color:#144b40}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}.metric:first-child{background:#def0da;border-color:#c3dfc5}.metric span{display:block;color:var(--muted);font-size:.85rem}.metric strong{display:block;font-size:clamp(1.1rem,2.4vw,1.56rem);letter-spacing:-.035em;margin-top:3px;overflow-wrap:anywhere}.panel{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel .head,.pad,.empty{padding:13px 15px}.panel .empty{color:var(--muted);border-top:1px solid var(--line)}.scroller{overflow:auto}table{width:100%;min-width:590px;border-collapse:collapse;text-align:left}td,th{padding:9px 13px;border-top:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}th{background:#f5faf7;font-size:.84rem;color:var(--muted)}td button{min-height:34px;padding:5px 8px;font-size:.85rem}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sub{color:var(--muted);font-size:.85rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}label{font-weight:650;font-size:.9rem;display:block}input,select,textarea{display:block;margin:4px 0 0;padding:8px 9px;border:1px solid #9db8b1;border-radius:7px;width:100%;min-width:0;color:var(--base);background:#fff}textarea{min-height:67px}dialog{border:1px solid var(--line);border-radius:13px;width:min(94vw,645px);color:var(--base);padding:16px;max-height:90dvh}dialog::backdrop{background:#163331ad}dialog .head{margin-bottom:10px}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}#err{color:var(--red);margin-top:8px}#print{display:none}.sheet{margin:0 auto;padding:10px;max-width:920px}.sheet table{min-width:0;font-size:10pt}.sheet h2{margin-bottom:8px}.sheet p{margin:7px 0}.sign{display:flex;gap:18px;justify-content:space-between;margin-top:32px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.two>div{min-width:0}.stage-time{display:inline-block}.stage-time strong{display:block}.row-status{font-size:.81rem}.primary-outline{color:var(--green)}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.brand{grid-column:1/-1}.sidefoot{display:none}main{padding-top:17px}.two{grid-template-columns:1fr}nav{display:flex;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}@media(max-width:480px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}@media print{body{background:#fff;color:#000}.shell,dialog,#imp{display:none!important}#print{display:block}#print .scroller{overflow:visible}.sheet table{table-layout:auto}.sheet tr{break-inside:avoid}.sheet thead{display:table-header-group}.sheet th,.sheet td{border:1px solid #bbb;padding:6px;white-space:normal}.sheet table{width:100%}.sheet .sign{break-inside:avoid}@page{margin:13mm}}
+</style></head>
+<body><div class="shell"><aside><div class="brand"><span>С</span><div>Стройучёт<small>Кабинет менеджера</small></div></div><label>Текущий объект<select id="objects" aria-label="Текущий объект"></select></label><button data-a="new-project">Новый объект</button><button data-a="backup">Скачать копию</button><button data-a="restore">Восстановить копию</button><div class="sidefoot">Локальная версия · данные на этом компьютере</div></aside>
+<main><div id="status" role="status" aria-live="polite" class="notice"></div><header class="top" id="header"></header><nav id="nav" aria-label="Разделы объекта"></nav><div id="view"></div></main></div>
+<dialog id="dlg" aria-labelledby="modal-title"><div class="head"><h2 id="modal-title"></h2><button type="button" class="close" aria-label="Закрыть">×</button></div><form id="form"><div class="grid" id="fields"></div><div id="err" role="alert"></div><footer><button type="button" class="close">Отмена</button><button class="primary" type="submit">Сохранить</button></footer></form></dialog><input type="file" id="imp" hidden accept=".json,application/json"><article id="print"></article>
+<script>
+'use strict';
+const KEY='stroyuchet-manager-1';
+const cats={work:'Работа',material:'Материал',service:'Услуга',rental:'Аренда / техника',other:'Прочее'};
+const states={pending:'На согласовании',approved:'Согласовано',rejected:'Отклонено'};
+const sources={firm:'Фирма',client:'Заказчик'};
+const trans={in:'Получили',use:'Использовали'};
+const flows={in:'Получено от заказчика',out:'Оплачено фирмой'};
+const sections={dash:'Сводка',estimate:'Смета',stages:'Этапы и приёмка',materials:'Материалы',money:'Деньги',extras:'Допработы',reports:'Договор и отчёты'};
+const types={estimate:'позицию сметы',stages:'этап',materials:'движение материала',money:'платёж',extras:'допработу'};
+const distinct=['estimate','stages','materials','money','extras'];
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0), rub=n=>Math.round((n+Number.EPSILON)*100)/100, amount=x=>rub(x.qty*x.price);
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+const norm=s=>s.trim().replace(/\s+/g,' ').toLocaleLowerCase('ru');
+const matkey=x=>[x.owner,norm(x.name),norm(x.unit)].join('\u001f');
+const can=(b,m)=>{if(!b)throw Error(m)};
+const textok=(s,max=300)=>typeof s==='string'&&s.length<=max;
+const numberok=(n,lo=0,hi=1e9)=>typeof n==='number'&&Number.isFinite(n)&&n>=lo&&n<=hi;
+function dateNow(){const x=new Date;return [x.getFullYear(),('0'+(x.getMonth()+1)).slice(-2),('0'+x.getDate()).slice(-2)].join('-')}
+function blank(){return {id:uuid(),name:'',customer:'',contractor:'',address:'',number:'',date:'',locked:false,estimate:[],stages:[],materials:[],money:[],extras:[]}}
+function uuid(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function account(p){
+ const stage=new Map(p.stages.map(x=>[x.id,{plan:0,paid:0}]));const stock=new Map();
+ for(const x of p.estimate)if(stage.has(x.stage))stage.get(x.stage).plan=rub(stage.get(x.stage).plan+amount(x));
+ for(const x of p.money)if(x.flow==='in'&&stage.has(x.stage))stage.get(x.stage).paid=rub(stage.get(x.stage).paid+x.amount);
+ for(const x of [...p.materials].sort((a,b)=>a.date.localeCompare(b.date))){
+  const k=matkey(x), row=stock.get(k)||{name:x.name,owner:x.owner,unit:x.unit,in:0,use:0,balance:0};
+  row[x.flow]=Math.round((row[x.flow]+x.qty)*1000)/1000;row.balance=Math.round((row.in-row.use)*1000)/1000;
+  can(row.balance>=0,'На '+x.date+' не хватает материала: '+x.name+' ('+sources[x.owner]+'). Сначала запишите получение.');
+  stock.set(k,row);
+ }
+ const plan=rub(sum(p.estimate,amount)), approved=rub(sum(p.extras.filter(x=>x.state==='approved'),amount));
+ const received=rub(sum(p.money.filter(x=>x.flow==='in'),x=>x.amount)), spent=rub(sum(p.money.filter(x=>x.flow==='out'),x=>x.amount));
+ const accepted=rub(sum(p.stages.filter(x=>x.accepted),x=>stage.get(x.id).plan));
+ return {stage,stock,plan,approved,received,spent,accepted,remaining:rub(plan+approved-received)};
+}
+function validate(db){
+ can(db?.format==='stroyuchet-manager-1'&&Array.isArray(db.projects)&&db.projects.length<=500,'Это не копия этой версии');
+ const used=new Set;
+ const id=x=>{can(textok(x.id,120)&&x.id&&!used.has(x.id),'Некорректный ID или повтор записи');used.add(x.id)};
+ for(const p of db.projects){
+  can(p&&typeof p==='object','Некорректный объект');id(p);
+  for(const k of ['name','customer','contractor','address','number','date'])can(textok(p[k]),'Некорректные данные объекта');
+  can(p.name.trim()&&(!p.date||validDate(p.date))&&typeof p.locked==='boolean','Заполните название или проверьте дату договора');
+  for(const k of distinct)can(Array.isArray(p[k])&&p[k].length<20001,'Некорректный раздел '+k);
+  const links=new Set(p.stages.map(x=>x.id));
+  for(const k of distinct)for(const x of p[k]){
+   can(x&&typeof x==='object','Некорректная запись');id(x);
+   can(textok(x.name)&&x.name.trim()&&textok(x.note,1500),'Заполните название записи');
+   if(k==='estimate'||k==='extras'){
+    can(Object.hasOwn(cats,x.category)&&textok(x.unit,30)&&x.unit.trim(),'Заполните раздел и единицу измерения');
+    can(numberok(x.qty,.001,1e7)&&Math.round(x.qty*1000)/1000===x.qty&&numberok(x.price)&&rub(x.price)===x.price,'Проверьте количество и цену');
+   }
+   if(k==='estimate'||k==='money')can(textok(x.stage,120)&&(!x.stage||links.has(x.stage)),'С этапом связаны записи. Сначала перенесите их на другой этап или уберите связь.');
+   if(k==='stages'){
+    for(const f of ['deadline','done','accepted','paydate'])can(textok(x[f],10)&&(!x[f]||validDate(x[f])),'Проверьте даты этапа');
+    can(!x.accepted||(x.done&&x.accepted>=x.done),'Приёмка не может быть раньше выполнения. Укажите дату выполнения.');
+    can(numberok(x.payplan)&&rub(x.payplan)===x.payplan&&textok(x.actor),'Проверьте оплату по графику и ответственного');
+   }
+   if(k==='materials'){
+    can(Object.hasOwn(sources,x.owner)&&Object.hasOwn(trans,x.flow)&&validDate(x.date)&&textok(x.unit,30)&&x.unit.trim(),'Заполните данные о движении материала');
+    can(numberok(x.qty,.001,1e7)&&Math.round(x.qty*1000)/1000===x.qty,'Проверьте количество');
+   }
+   if(k==='money')can(Object.hasOwn(flows,x.flow)&&validDate(x.date)&&numberok(x.amount,.01)&&rub(x.amount)===x.amount,'Проверьте дату, тип и сумму платежа');
+   if(k==='extras'){
+    can(Object.hasOwn(states,x.state)&&validDate(x.date)&&textok(x.extend,10)&&(!x.extend||validDate(x.extend)),'Проверьте статус или дату допработы');
+    can(textok(x.approved,10)&&(!x.approved||validDate(x.approved))&&(x.state!=='approved'||(x.approved&&x.approved>=x.date)),'Для согласованной допработы укажите дату согласования не раньше даты предложения');
+   }
+  }
+  account(p);
+ }
+}
+function sample(){
+ const p={...blank(),name:'Ремонт квартиры · учебный объект',address:'Грозный, условный адрес',customer:'Учебный заказчик',contractor:'Учебный подрядчик',number:'ДЕМО-01',date:'2026-11-25',locked:true};
+ const a={id:uuid(),name:'Подготовка и покраска',note:'Принято без замечаний',actor:'Менеджер объекта',deadline:'2026-12-01',done:'2026-12-01',accepted:'2026-12-02',paydate:'2026-12-06',payplan:30000};
+ const b={id:uuid(),name:'Укладка плитки',note:'В ожидании подготовки',actor:'Бригадир',deadline:'2026-12-12',done:'',accepted:'',paydate:'2026-12-15',payplan:25000};
+ p.stages.push(a,b);
+ const line=(name,category,qty,unit,price,stage,note='')=>({id:uuid(),name,category,qty,unit,price,stage,note});
+ p.estimate.push(line('Подготовка и покраска стен','work',30,'м²',1000,a.id,'Гостиная'),line('Укладка плитки','work',10,'м²',2500,b.id,'Ванная'));
+ p.materials.push({id:uuid(),date:'2026-11-27',name:'Краска',qty:18,unit:'л',owner:'firm',flow:'in',note:''},{id:uuid(),date:'2026-11-28',name:'Краска',qty:12,unit:'л',owner:'firm',flow:'use',note:''},{id:uuid(),date:'2026-11-29',name:'Керамогранит',qty:12,unit:'м²',owner:'client',flow:'in',note:'Передал заказчик'});
+ p.money.push({id:uuid(),date:'2026-12-03',flow:'in',amount:20000,stage:a.id,name:'Частичная оплата покраски',note:''},{id:uuid(),date:'2026-11-27',flow:'out',amount:7200,stage:a.id,name:'Оплачена закупка краски',note:''});
+ p.extras.push({...line('Установка дополнительных розеток','work',3,'шт.',1200,'','Запрос заказчика'),state:'pending',date:'2026-12-03',approved:'',extend:''});
+ return p
+}
+// UI
+const $=s=>document.querySelector(s), view=$('#view'), header=$('#header'), nav=$('#nav'), dialog=$('#dlg');
+const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}), rf=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'});
+const money=n=>rf.format(n), count=n=>nf.format(n), xss=v=>String(v??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const day=x=>x?x.split('-').reverse().join('.'):'—', getP=()=>db.projects.find(x=>x.id===active);
+let db={format:KEY,projects:[]}, active='', section='dash', editing=null, storeOK=true, broken=false;
+try{const old=localStorage.getItem(KEY);if(old){try{const x=JSON.parse(old);validate(x);db=x}catch{broken=true}}else{db.projects=[sample()];localStorage.setItem(KEY,JSON.stringify(db))}}
+catch{storeOK=false;if(!db.projects.length)db.projects=[sample()]}
+active=db.projects[0]?.id||'';
+function message(s,bad=false){$('#status').textContent=s;$('#status').classList.toggle('bad',bad)}
+function write(next){
+ validate(next);
+ if(broken)throw Error('Сохранённые данные не открылись. Сначала восстановите исправную резервную копию.');
+ if(storeOK){try{localStorage.setItem(KEY,JSON.stringify(next))}catch{storeOK=false}}
+ db=next;render();message(storeOK?'Сохранено.':'Записано только на время открытой страницы. Скачайте резервную копию, прежде чем закрыть браузер.',!storeOK);
+}
+const btn=(a,t,id='',cls='')=>'<button type="button" class="'+cls+'" data-a="'+a+'" data-id="'+xss(id)+'">'+xss(t)+'</button>';
+const ctl=(k,id)=>btn('edit-'+k,'Изменить',id)+btn('del-'+k,'Удалить',id,'danger');
+const tag=(s,cls='')=>'<span class="pill '+cls+'">'+xss(s)+'</span>';
+const t=(v,cl='')=>({v,cl});
+const table=(heads,rows,empty='Записей пока нет.')=>rows.length?'<div class="scroller"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+xss(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td class="'+(x?.cl||'')+'">'+(x?.v??x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">'+xss(empty)+'</p>';
+const panel=(title,body,act='')=>'<section class="panel"><div class="head"><h2>'+xss(title)+'</h2><div class="tools">'+act+'</div></div>'+body+'</section>';
+const cards=rows=>'<div class="cards">'+rows.map(([t,v])=>'<div class="metric"><span>'+xss(t)+'</span><strong>'+xss(v)+'</strong></div>').join('')+'</div>';
+const hint=s=>'<p class="muted">'+xss(s)+'</p>';
+const stname=(p,id)=>p.stages.find(x=>x.id===id)?.name||'—';
+const txt=x=>xss(x)||'—';
+const note=x=>x.note?'<br><small class="sub">'+xss(x.note)+'</small>':'';
+const ordered=a=>[...a].reverse().sort((x,y)=>y.date.localeCompare(x.date));
+function render(){
+ const p=getP(),sel=$('#objects');
+ sel.innerHTML=db.projects.length?db.projects.map(x=>'<option value="'+xss(x.id)+'"'+(x.id===active?' selected':'')+'>'+xss(x.name)+'</option>').join(''):'<option value="">Нет объектов</option>';
+ header.innerHTML='<div><p class="eyebrow">Рабочее пространство менеджера</p><h1>'+xss(p?.name||'Объекты')+'</h1>'+(p?'<p class="muted">'+xss([p.address,p.customer,p.number?'Договор № '+p.number:''].filter(Boolean).join(' · '))+'</p>':'')+'</div>'+(p?btn('edit-project','Карточка объекта'):'');
+ if(!p){nav.innerHTML='';view.innerHTML=panel('Начните с объекта','<div class="pad">'+hint('Создайте объект, укажите договор и заказчика или откройте учебный пример.')+'</div>',btn('new-project','Создать объект','','primary')+btn('demo','Добавить учебный пример'));return}
+ nav.innerHTML=Object.entries(sections).map(([k,n])=>'<button type="button" data-a="tab" data-id="'+k+'"'+(section===k?' aria-current="page"':'')+'>'+xss(n)+'</button>').join('');
+ const a=account(p);let h='';
+ if(section==='dash'){
+  const left=a.remaining;
+  h=hint('Согласованная стоимость, приёмка и деньги считаются отдельно.');
+  h+=cards([['Основная смета',money(a.plan)],['Согласованные допработы',money(a.approved)],['Принято по основным этапам',money(a.accepted)],['Получено от заказчика',money(a.received)],[left<0?'Переплата':'Осталось получить по плану',money(Math.abs(left))],['Оплачено фирмой',money(a.spent)]]);
+  h+=panel('На что обратить внимание','<div class="pad"><p>Этапов принято: <strong>'+p.stages.filter(x=>x.accepted).length+' из '+p.stages.length+'</strong></p><p>Допработ ожидают согласования: <strong>'+p.extras.filter(x=>x.state==='pending').length+'</strong></p><p class="muted">«Осталось получить» — разница между сметой с согласованными допработами и поступлениями, а не просроченный долг по договору.</p></div>');
+ }
+ if(section==='estimate'){
+  h=hint(p.locked?'Основная смета зафиксирована. Новые работы записывайте в «Допработы», чтобы не менять согласованную основу.':'Смета для заказчика. Добавьте строки, укажите помещение или комментарий и привяжите работы к этапам.');
+  h+=cards([['Итого по основной смете',money(a.plan)],['Строк в смете',p.estimate.length]]);
+  h+=panel('Основная смета',table(['Позиция','Раздел','Этап','Ед.','Кол-во','Цена','Сумма',...(p.locked?[]:['Действия'])],p.estimate.map(x=>[xss(x.name)+note(x),xss(cats[x.category]),txt(stname(p,x.stage)),xss(x.unit),t(count(x.qty),'num'),t(money(x.price),'num'),t(money(amount(x)),'num'),...(p.locked?[]:[ctl('estimate',x.id)])])),p.locked?tag('Зафиксирована','done'):btn('add-estimate','Добавить позицию','','primary')+(p.estimate.length?btn('lock','Зафиксировать смету'):''));
+ }
+ if(section==='stages'){
+  h=hint('План берётся из строк сметы, привязанных к этапу. Выполнение, приёмка и оплата отмечаются отдельно.');
+  h+=panel('Этапы работ',table(['Этап / ответственный','Срок','Выполнено','Принято','Смета','По графику','Получено','Действия'],p.stages.map(x=>{const z=a.stage.get(x.id);return [xss(x.name)+(x.actor?'<br><small class="sub">'+xss(x.actor)+'</small>':'')+note(x),day(x.deadline),x.done?tag(day(x.done),'done'):tag('Нет отметки','yellow'),x.accepted?tag(day(x.accepted),'done'):tag('Не принят','yellow'),t(money(z.plan),'num'),t(x.payplan?money(x.payplan)+(x.paydate?'<br><small>'+day(x.paydate)+'</small>':''):'—','num'),t(money(z.paid),'num'),ctl('stages',x.id)]})),btn('add-stages','Добавить этап','','primary'));
+ }
+ if(section==='materials'){
+  h=hint('Приход и использование записываются с указанием, чьи материалы. Материалы заказчика не попадают в расходы фирмы автоматически.');
+  h+=panel('Остатки на объекте',table(['Материал','Чей','Ед.','Получили','Использовали','Осталось'],[...a.stock.values()].map(x=>[xss(x.name),tag(sources[x.owner]),xss(x.unit),t(count(x.in),'num'),t(count(x.use),'num'),t(count(x.balance),'num')])),btn('add-materials','Записать движение','','primary'));
+  h+=panel('Журнал материалов',table(['Дата','Материал','Чей','Операция','Кол-во','Действия'],ordered(p.materials).map(x=>[day(x.date),xss(x.name)+note(x),tag(sources[x.owner]),xss(trans[x.flow]),t(count(x.qty)+' '+xss(x.unit),'num'),ctl('materials',x.id)])));
+ }
+ if(section==='money'){
+  h=hint('Записывайте только фактические платежи: аванс, частичную оплату заказчика, оплату материалов или бригады. Запись прихода материала сама по себе не создаёт платёж.');
+  h+=cards([['Получено от заказчика',money(a.received)],['Оплачено фирмой',money(a.spent)],['Поступления минус выплаты',money(rub(a.received-a.spent))]]);
+  h+=panel('Платежи',table(['Дата','Тип','За что','Этап','Сумма','Действия'],ordered(p.money).map(x=>[day(x.date),tag(flows[x.flow]),xss(x.name)+note(x),txt(stname(p,x.stage)),t(money(x.amount),'num'),ctl('money',x.id)])),btn('add-money','Записать платёж','','primary'));
+ }
+ if(section==='extras'){
+  h=hint('Исходная смета не меняется. Только согласованные допработы добавляются к общей плановой стоимости.');
+  h+=cards([['Согласовано',money(a.approved)],['На согласовании',money(sum(p.extras.filter(x=>x.state==='pending'),amount))]]);
+  h+=panel('Дополнительные работы',table(['Позиция','Статус','Дата предложения','Согласовано','Новый срок','Сумма','Действия'],ordered(p.extras).map(x=>[xss(x.name)+note(x),tag(states[x.state],x.state==='approved'?'done':x.state==='pending'?'yellow':'bad'),day(x.date),day(x.approved),day(x.extend),t(money(amount(x)),'num'),ctl('extras',x.id)])),btn('add-extras','Добавить допработу','','primary'));
+ }
+ if(section==='reports'){
+  h=hint('Распечатайте черновики или сохраните их в PDF через меню печати. Они собраны под структуру приложений из договора АРМ Декор. Исходный файл Word не изменяется.');
+  h+=panel('Данные для договора','<div class="pad"><p><strong>Договор:</strong> '+txt(p.number)+' от '+day(p.date)+'</p><p><strong>Подрядчик:</strong> '+txt(p.contractor)+'</p><p><strong>Заказчик:</strong> '+txt(p.customer)+'</p><p><strong>Объект / адрес:</strong> '+xss(p.name)+' / '+txt(p.address)+'</p></div>',btn('edit-project','Изменить реквизиты'));
+  h+=panel('Черновики приложений','<div class="pad tools">'+btn('print-est','№1 · Смета','','primary')+btn('print-schedule','№2 · График')+btn('print-accept','№3 · Акт приёмки')+btn('print-extra','№4 · Допработы')+'</div>');
+ }
+ view.innerHTML=h;
+}
+const inp=(k,title,val='',kind='text',extra='',full=false)=>'<label class="'+(full?'full':'')+'">'+xss(title)+'<input type="'+kind+'" name="'+k+'" value="'+xss(val??'')+'" '+extra+'></label>';
+const fld=(k,t,v,req=false,full=false)=>inp(k,t,v,'text','maxlength="300"'+(req?' required':''),full);
+const dt=(k,t,v,req=false)=>inp(k,t,v,'date',req?'required':'');
+const nm=(k,t,v,min='0',step='0.01',req=true)=>inp(k,t,v,'number','min="'+min+'" step="'+step+'" max="1000000000"'+(req?' required':''));
+const list=(k,t,items,val='',blank=null)=>'<label>'+xss(t)+'<select name="'+k+'" '+(blank===null?'required':'')+'>'+(blank===null?'':'<option value="">'+xss(blank)+'</option>')+Object.entries(items).map(([v,n])=>'<option value="'+xss(v)+'"'+(v===val?' selected':'')+'>'+xss(n)+'</option>').join('')+'</select></label>';
+const tx=(k,t,v)=>'<label class="full">'+xss(t)+'<textarea name="'+k+'" maxlength="1500">'+xss(v||'')+'</textarea></label>';
+function edit(k,id=''){
+ const p=getP(),x=k==='project'?(id?p:{}):(p[k].find(z=>z.id===id)||{});
+ editing={k,id,project:p?.id};let h='';
+ if(k==='project')h=fld('name','Название объекта',x.name,true,true)+fld('address','Адрес объекта',x.address,false,true)+fld('customer','Заказчик',x.customer)+fld('contractor','Подрядчик',x.contractor)+fld('number','Номер договора',x.number)+dt('date','Дата договора',x.date);
+ else{
+  const stage=x=>list('stage','Этап',Object.fromEntries(p.stages.map(s=>[s.id,s.name])),x.stage,'Не привязывать');
+  const line=x=>fld('name','Наименование',x.name,true,true)+list('category','Раздел',cats,x.category||'work')+inp('unit','Единица измерения',x.unit||'шт.','text','required maxlength="30"')+nm('qty','Количество',x.qty,'.001','.001')+nm('price','Цена за единицу, ₽',x.price)+ '<output class="full" id="subtotal"></output>';
+  if(k==='estimate')h=line(x)+stage(x)+tx('note','Помещение / комментарий',x.note);
+  if(k==='extras')h=line(x)+list('state','Статус',states,x.state||'pending')+dt('date','Дата предложения',x.date||dateNow(),true)+dt('approved','Дата согласования (если есть)',x.approved)+dt('extend','Новый срок (если меняется)',x.extend)+tx('note','Комментарий к согласованию',x.note);
+  if(k==='stages')h=fld('name','Название этапа',x.name,true,true)+fld('actor','Ответственный',x.actor)+dt('deadline','Плановый срок',x.deadline)+dt('done','Дата выполнения',x.done)+dt('accepted','Дата приёмки',x.accepted)+dt('paydate','Плановая дата оплаты',x.paydate)+nm('payplan','Сумма по графику, ₽',x.payplan,'0','.01',false)+tx('note','Замечания или комментарий',x.note);
+  if(k==='materials')h=fld('name','Материал',x.name,true,true)+list('owner','Чей материал',sources,x.owner||'firm')+list('flow','Операция',trans,x.flow||'in')+inp('unit','Единица измерения',x.unit||'шт.','text','required maxlength="30"')+nm('qty','Количество',x.qty,'.001','.001')+dt('date','Дата',x.date||dateNow(),true)+tx('note','Комментарий',x.note);
+  if(k==='money')h=fld('name','Назначение платежа',x.name,true,true)+list('flow','Тип платежа',flows,x.flow||'in')+nm('amount','Сумма, ₽',x.amount,'.01')+dt('date','Дата',x.date||dateNow(),true)+stage(x)+tx('note','Комментарий',x.note);
+ }
+ $('#modal-title').textContent=k==='project'?(id?'Карточка объекта':'Новый объект'):(id?'Изменить ':'Добавить ')+types[k];
+ $('#fields').innerHTML=h;$('#err').textContent='';dialog.showModal();subtotal();
+}
+function subtotal(){const o=$('#subtotal');if(o){const f=new FormData($('#form'));o.textContent=f.get('qty')&&f.get('price')?'Сумма: '+money(amount({qty:Number(f.get('qty')),price:Number(f.get('price'))})):'Введите количество и цену.'}}
+$('#fields').addEventListener('input',subtotal);
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();const {k,id,project}=editing,f=new FormData(e.target),x={id:id||uuid()};
+ for(const [key,val] of f)x[key]=['qty','price','amount','payplan'].includes(key)?Number(val):String(val).trim();
+ try{
+  const next=structuredClone(db),p=next.projects.find(a=>a.id===project);
+  if(k==='project'){
+   if(id)Object.assign(p,x);
+   else next.projects.push({...blank(),...x});
+  }else{
+   if(k==='estimate'&&p.locked)throw Error('Смета зафиксирована. Добавьте допработу.');
+   if(id)p[k]=p[k].map(a=>a.id===id?x:a);else p[k].push(x);
+  }
+  validate(next);
+  if(k==='project'&&!id){active=x.id;section='dash'}
+  write(next);dialog.close()
+ }catch(err){$('#err').textContent=err.message}
+});
+$('#objects').onchange=e=>{active=e.target.value;section='dash';render()};
+document.querySelectorAll('.close').forEach(x=>x.onclick=()=>dialog.close());
+function download(name,data,mime){
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:mime}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2200)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const {a,id}=b.dataset,p=getP();
+ try{
+  if(a==='tab'){section=id;render();nav.querySelector('[data-id="'+id+'"]')?.focus();return}
+  if(a==='new-project'||a==='edit-project'){edit('project',a==='edit-project'?p.id:'');return}
+  if(a==='backup'){download('stroyuchet-manager-'+dateNow()+'.json',JSON.stringify(db),'application/json');return}
+  if(a==='restore'){$('#imp').click();return}
+  if(a==='demo'){const next=structuredClone(db),x=sample();next.projects.push(x);active=x.id;write(next);return}
+  if(a==='lock'){
+   if(!confirm('Зафиксировать смету? После этого её строки не редактируются, новые работы добавляются отдельно.'))return;
+   const next=structuredClone(db);next.projects.find(a=>a.id===active).locked=true;write(next);return
+  }
+  if(a.startsWith('print-')){printReport(p,a.slice(6));return}
+  const [action,k]=a.split('-');
+  if(!distinct.includes(k))return;
+  if(k==='estimate'&&p.locked)throw Error('Смета зафиксирована.');
+  if(action==='add'||action==='edit'){edit(k,id);return}
+  if(action==='del'&&confirm('Удалить запись?')){
+   const next=structuredClone(db),q=next.projects.find(a=>a.id===active);q[k]=q[k].filter(x=>x.id!==id);write(next)
+  }
+ }catch(err){message(err.message,true)}
+});
+$('#imp').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  can(f.size<5000000,'Размер копии больше 5 МБ');
+  const data=JSON.parse(await f.text());validate(data);
+  if(!confirm('Заменить все локальные объекты содержимым копии?'))return;
+  active=data.projects[0]?.id||'';section='dash';broken=false;write(data)
+ }catch(err){message('Не удалось восстановить: '+err.message,true)}
+};
+function printReport(p,type){
+ const a=account(p);let title='',body='';
+ const th=['№','Работа / материал','Ед.','Кол-во','Цена, руб.','Стоимость, руб.'];
+ function pos(q){return q.map((x,i)=>[i+1,xss(x.name)+note(x),xss(x.unit),t(count(x.qty),'num'),t(money(x.price),'num'),t(money(amount(x)),'num')])}
+ const total=(l,n)=>'<p><strong>'+xss(l)+': '+money(n)+'</strong></p>';
+ if(type==='est'){
+  can(p.estimate.length,'Сначала добавьте строки сметы.');
+  title='Приложение №1 · Смета';body=table(th,pos(p.estimate))+total('Итого по основной смете',a.plan)
+ }
+ if(type==='schedule'){
+  can(p.stages.length,'Сначала добавьте этапы.');
+  title='Приложение №2 · График выполнения работ и оплаты';
+  const lines=p.stages.flatMap((s,i)=>{
+   const q=p.estimate.filter(x=>x.stage===s.id),z=a.stage.get(s.id);
+   return [[i+1,'<strong>'+xss(s.name)+'</strong>','—','—',day(s.deadline),'—',t(money(z.plan),'num'),t(s.payplan?money(s.payplan)+' / '+day(s.paydate):'—','num')],...q.map(x=>['',xss(x.name)+note(x),xss(x.unit),t(count(x.qty),'num'),day(s.deadline),t(money(x.price),'num'),t(money(amount(x)),'num'),'—'])];
+  });
+  const un=p.estimate.filter(x=>!x.stage);
+  if(un.length)lines.push(['','<strong>Не привязано к этапу</strong>','—','—','—','—',t(money(sum(un,amount)),'num'),'—']);
+  body=table(['№','Содержание работ','Ед.','Кол-во','Срок','Цена','Стоимость','Оплата по графику'],lines)+total('Стоимость по основной смете',a.plan)
+ }
+ if(type==='accept'){
+  const ready=p.stages.filter(x=>x.done);
+  can(ready.length,'Сначала укажите дату выполнения хотя бы одного этапа.');
+  const select=ready.map(x=>[x.id,x.name]);
+  editing={k:'print-accept',project:p.id};
+  $('#modal-title').textContent='Черновик акта приёмки';$('#fields').innerHTML=list('stage','Выполненный этап',Object.fromEntries(select),select[0][0])+dt('date','Дата акта',dateNow(),true)+tx('note','Замечания заказчика (оставьте пустым, если нет)','');$('#err').textContent='';dialog.showModal();return
+ }
+ if(type==='extra'){
+  const ready=p.extras.filter(x=>x.state!=='rejected');
+  can(ready.length,'Сначала добавьте допработу.');
+  const select=ready.map(x=>[x.id,x.name]);
+  editing={k:'print-extra',project:p.id};
+  $('#modal-title').textContent='Черновик согласования допработы';$('#fields').innerHTML=list('extra','Позиция',Object.fromEntries(select),select[0][0]);$('#err').textContent='';dialog.showModal();return
+ }
+ printSheet(p,title,body);
+}
+function printSheet(p,title,body){
+ $('#print').innerHTML='<div class="sheet"><p class="eyebrow">Черновик · проверьте перед подписанием</p><h2>'+xss(title)+'</h2><p>К договору № '+txt(p.number)+' от '+day(p.date)+'</p><p><strong>Объект:</strong> '+xss(p.name)+' · '+txt(p.address)+'</p><p><strong>Подрядчик:</strong> '+txt(p.contractor)+'<br><strong>Заказчик:</strong> '+txt(p.customer)+'</p>'+body+'<div class="sign"><span>Подрядчик: _____________________</span><span>Заказчик: _____________________</span></div></div>';
+ window.print();
+}
+$('#form').addEventListener('submit',e=>{
+ if(!editing?.k.startsWith('print-'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const {k,project}=editing,p=db.projects.find(x=>x.id===project),f=new FormData(e.target),a=account(p);
+ if(k==='print-accept'){
+  const s=p.stages.find(x=>x.id===f.get('stage')),d=f.get('date'),c=String(f.get('note')).trim();
+  if(d<s.done){$('#err').textContent='Дата акта не может быть раньше даты выполнения.';return}
+  const q=p.estimate.filter(x=>x.stage===s.id);
+  const body='<p><strong>Дата акта:</strong> '+day(d)+'</p><p><strong>Выполненный этап:</strong> '+xss(s.name)+' ('+day(s.done)+')</p>'+table(['Работа / материал','Ед.','Количество','Стоимость'],q.map(x=>[xss(x.name),xss(x.unit),t(count(x.qty),'num'),t(money(amount(x)),'num')]),'В смете нет строк, привязанных к этому этапу.')+'<p><strong>Стоимость по смете:</strong> '+money(a.stage.get(s.id).plan)+'</p><p><strong>Замечания:</strong> '+(c?xss(c):'Без замечаний (проверить перед подписанием)')+'</p>';
+  dialog.close();printSheet(p,'Приложение №3 · Акт приёмки',body)
+ }else{
+  const x=p.extras.find(z=>z.id===f.get('extra'));
+  const body=table(['Дополнительная работа','Ед.','Количество','Цена','Стоимость'],[[xss(x.name)+note(x),xss(x.unit),t(count(x.qty),'num'),t(money(x.price),'num'),t(money(amount(x)),'num')]])+'<p><strong>Статус:</strong> '+xss(states[x.state])+'</p><p><strong>Изменение срока:</strong> '+(x.extend?'до '+day(x.extend):'не указано')+'</p>';
+  dialog.close();printSheet(p,'Приложение №4 · Согласование дополнительных работ',body)
+ }
+},true);
+render();if(broken)message('Данные браузера не открылись. Восстановите резервную копию, прежде чем создавать новые записи.',true);else if(!storeOK)message('Браузер не разрешил постоянное сохранение. Пользуйтесь резервной копией.',true);
+</script></body></html>

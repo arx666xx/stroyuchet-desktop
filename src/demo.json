@@ -1,0 +1,129 @@
+{
+  "format": "stroyuchet-manager-1",
+  "projects": [
+    {
+      "id": "mxa99adc-4vwndreax6",
+      "name": "Ремонт квартиры · учебный объект",
+      "customer": "Учебный заказчик",
+      "contractor": "Учебный подрядчик",
+      "address": "Грозный, условный адрес",
+      "number": "ДЕМО-01",
+      "date": "2026-11-25",
+      "locked": true,
+      "estimate": [
+        {
+          "id": "mxa99adc-81pikeomayv",
+          "name": "Подготовка и покраска стен",
+          "category": "work",
+          "qty": 30,
+          "unit": "м²",
+          "price": 1000,
+          "stage": "mxa99adc-g61ayx1nfc4",
+          "note": "Гостиная"
+        },
+        {
+          "id": "mxa99adc-u75hvuxdqbp",
+          "name": "Укладка плитки",
+          "category": "work",
+          "qty": 10,
+          "unit": "м²",
+          "price": 2500,
+          "stage": "mxa99adc-8vtmkxgqrtv",
+          "note": "Ванная"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mxa99adc-g61ayx1nfc4",
+          "name": "Подготовка и покраска",
+          "note": "Принято без замечаний",
+          "actor": "Менеджер объекта",
+          "deadline": "2026-12-01",
+          "done": "2026-12-01",
+          "accepted": "2026-12-02",
+          "paydate": "2026-12-06",
+          "payplan": 30000
+        },
+        {
+          "id": "mxa99adc-8vtmkxgqrtv",
+          "name": "Укладка плитки",
+          "note": "В ожидании подготовки",
+          "actor": "Бригадир",
+          "deadline": "2026-12-12",
+          "done": "",
+          "accepted": "",
+          "paydate": "2026-12-15",
+          "payplan": 25000
+        }
+      ],
+      "materials": [
+        {
+          "id": "mxa99adc-tlartr6vabc",
+          "date": "2026-11-27",
+          "name": "Краска",
+          "qty": 18,
+          "unit": "л",
+          "owner": "firm",
+          "flow": "in",
+          "note": ""
+        },
+        {
+          "id": "mxa99adc-5hipjqfjnlp",
+          "date": "2026-11-28",
+          "name": "Краска",
+          "qty": 12,
+          "unit": "л",
+          "owner": "firm",
+          "flow": "use",
+          "note": ""
+        },
+        {
+          "id": "mxa99adc-m9mgfu95g9",
+          "date": "2026-11-29",
+          "name": "Керамогранит",
+          "qty": 12,
+          "unit": "м²",
+          "owner": "client",
+          "flow": "in",
+          "note": "Передал заказчик"
+        }
+      ],
+      "money": [
+        {
+          "id": "mxa99adc-lk8rhcs9ixd",
+          "date": "2026-12-03",
+          "flow": "in",
+          "amount": 20000,
+          "stage": "mxa99adc-g61ayx1nfc4",
+          "name": "Частичная оплата покраски",
+          "note": ""
+        },
+        {
+          "id": "mxa99adc-ax7xn1393y",
+          "date": "2026-11-27",
+          "flow": "out",
+          "amount": 7200,
+          "stage": "mxa99adc-g61ayx1nfc4",
+          "name": "Оплачена закупка краски",
+          "note": ""
+        }
+      ],
+      "extras": [
+        {
+          "id": "mxa99adc-ev5fzrr4qpr",
+          "name": "Установка дополнительных розеток",
+          "category": "work",
+          "qty": 3,
+          "unit": "шт.",
+          "price": 1200,
+          "stage": "",
+          "note": "Запрос заказчика",
+          "state": "pending",
+          "date": "2026-12-03",
+          "approved": "",
+          "extend": ""
+        }
+      ]
+    }
+  ]
+}
