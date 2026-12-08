@@ -29,6 +29,19 @@ class ModelTests {
   Check(Data.Parse(File.ReadAllText(path+".bak")).projects[0].name!=db.projects[0].name,"Previous save kept in backup");
   db.projects[0].money[0].amount=-5;try{Data.Save(path,db);}catch(InvalidDataException){}
   Check(Data.Parse(File.ReadAllText(path)).projects[0].money[0].amount==20000,"Invalid save does not alter disk");
+  db=Demo();p=db.projects[0];p.materials[0].price=400;p.materials[0].costKnown=true;p.money[1].paymentKind="purchase";p.money[1].purchaseId=p.materials[0].id;p.budgetConfirmed=true;p.remainingCost=10000;
+  p.expenses.Add(new Entry{name="Бригада",amount=15000,date="2026-12-05",category="work"});Data.Validate(db);
+  var result=Finance.Calculate(p);
+  Check(result.Purchases==7200&&result.Consumed==4800&&result.Stock==2400,"FIFO consumption and stock costs");
+  Check(result.Forecast==22800&&result.Cash==12800,"Forecast excludes double counted payments");
+  Check(result.Payable==15000,"Unpaid expenses included in debt and profit");
+  p.money[1].paymentKind="unclassified";p.money[1].purchaseId="";Check(!Finance.Calculate(p).Forecast.HasValue,"Unclassified legacy payments block misleading profit");
+  p.money[1].paymentKind="purchase";p.money[1].purchaseId=p.materials[0].id;p.materials.RemoveAt(0);Reject(db,"Linked purchase cannot be removed");
+  string migration=Path.GetFullPath("tests/output/migration-"+Guid.NewGuid()+".json");string legacy=File.ReadAllText("src/demo.json");File.WriteAllText(migration,legacy);var migrated=Storage.Load(migration);
+  Check(migrated.schemaVersion==2&&migrated.projects[0].estimate.Count==2,"Legacy database migrates without losing records");
+  Check(Array.Exists(Directory.GetFiles(Storage.Backups(migration)),f=>File.ReadAllText(f)==legacy),"Migration preserves exact original backup");
+  var future=Data.Json(migrated).Replace("\"schemaVersion\":2","\"schemaVersion\":99");File.WriteAllText(migration,future);try{Storage.Load(migration);}catch(InvalidDataException){}Check(File.ReadAllText(migration)==future,"Future schema is not overwritten");
+  File.WriteAllText(migration,"broken");Storage.Restore(migration,migrated);Check(Data.Parse(File.ReadAllText(migration)).projects.Count==1,"Recovery from corrupt database");
   Console.WriteLine(count+" tests passed.");
  }
 }
