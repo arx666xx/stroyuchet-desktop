@@ -17,7 +17,7 @@ static class Program {
    try{Database db;if(File.Exists(path)){
      try{db=Storage.Load(path);}catch(Exception ex){if(MessageBox.Show("База не открылась. Исходный файл сохранён.\n"+ex.Message+"\n\nВыбрать резервную копию для восстановления?", "Восстановление базы",MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;using(var file=new OpenFileDialog{Filter="Резервная копия|*.json;*.bak",InitialDirectory=Storage.Backups(path)}){if(file.ShowDialog()!=DialogResult.OK)return;db=Data.Parse(File.ReadAllText(file.FileName));if(MessageBox.Show("Восстановить "+db.projects.Count+" объектов? Текущая база останется отдельным снимком в backups.","Подтвердите восстановление",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;Storage.Restore(path,db);}}
     }else{using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("demo.json")))db=Data.Parse(reader.ReadToEnd());Data.Save(path,db);}
-    Application.Run(new MainWindow(db,path));
+    Application.Run(new DesktopWindow(db,path));
    }catch(Exception ex){MessageBox.Show(ex.Message,"Не удалось запустить Стройучёт",MessageBoxButtons.OK,MessageBoxIcon.Error);}
   }
  }

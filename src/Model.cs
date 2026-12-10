@@ -10,12 +10,14 @@ namespace Stroyuchet {
 public class Entry {
  public string id=Guid.NewGuid().ToString(), name="", note="", category="work", unit="шт.", stage="", actor="", deadline="", done="", accepted="", paydate="", date="", approved="", extend="", owner="firm", flow="in", state="pending";
  public decimal qty=1, price=0, amount=0, payplan=0;
+ public string documentComment="", documentId="", documentNumber="";
  public string supplier="", document="", paymentKind="unclassified", purchaseId="", expenseId="";
  public decimal delivery=0;
  public bool costKnown=false;
 }
 public class Project {
  public string id=Guid.NewGuid().ToString(), name="", customer="", contractor="", address="", number="", date="";
+ public string comment="", code="";
  public bool locked=false;
  public decimal remainingCost=0;
  public bool budgetConfirmed=false;
@@ -24,12 +26,12 @@ public class Project {
  public override string ToString(){return name;}
 }
 public class Database {
- public string format="stroyuchet-desktop-2", appVersion="1.1.0";
+ public string format="stroyuchet-desktop-2", appVersion="1.2.2";
  public int schemaVersion=2;
  public List<Project> projects=new List<Project>();
 }
 public static class Data {
- public const string AppVersion="1.1.0";
+ public const string AppVersion="1.2.2";
  public static readonly string[] Journals={"estimate","stages","materials","money","extras","expenses"};
  public static JavaScriptSerializer Serializer(){return new JavaScriptSerializer{MaxJsonLength=20000000,RecursionLimit=100};}
  public static string Json(Database db){return Serializer().Serialize(db);}

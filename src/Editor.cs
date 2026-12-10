@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace Stroyuchet {
 public class Choice {
- public string Key,Label;
+ public string Key {get;set;} public string Label {get;set;}
  public Choice(string k,string l){Key=k;Label=l;}
  public override string ToString(){return Label;}
 }

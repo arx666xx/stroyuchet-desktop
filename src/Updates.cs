@@ -6,8 +6,8 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 [assembly: AssemblyTitle("Стройучёт Desktop")]
 namespace Stroyuchet {
 public class UpdatePlan {public string source,target,database,hash;public int process;}
