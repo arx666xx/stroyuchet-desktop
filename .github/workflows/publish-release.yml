@@ -1,0 +1,21 @@
+name: Publish Windows release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/Stroyuchet.exe'
+      - '.github/workflows/publish-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v0.1.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" release/Stroyuchet.exe --target "$GITHUB_SHA" --title "Стройучёт $tag" --notes "Готовая демонстрационная версия для Windows. Скачайте Stroyuchet.exe из Assets."
